@@ -356,10 +356,10 @@ export function CaliberTracePane({ config, trace }: CaliberTracePaneProps) {
           type="button"
           onClick={() => setStep((s) => Math.min(STAGES.length - 1, s + 1))}
           disabled={step === STAGES.length - 1}
-          className="console-btn console-btn-secondary"
+          className="console-btn console-btn-primary"
         >
           <span>Next</span>
-          <HugeiconsIcon icon={ArrowRight01Icon} size={13} strokeWidth={1.8} aria-hidden="true" />
+          <HugeiconsIcon icon={ArrowRight01Icon} size={13} strokeWidth={1.9} aria-hidden="true" />
         </button>
       </div>
     </section>

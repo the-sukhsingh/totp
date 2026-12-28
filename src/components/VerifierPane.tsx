@@ -249,12 +249,12 @@ export function VerifierPane({ heroSecret }: VerifierPaneProps) {
               <button
                 type="button"
                 onClick={handleCopyKey}
-                className="console-btn console-btn-secondary h-8"
+                className="console-btn console-btn-secondary console-btn-sm"
               >
                 <HugeiconsIcon
                   icon={copiedKey ? Tick01Icon : Copy01Icon}
                   size={12}
-                  strokeWidth={1.8}
+                  strokeWidth={1.9}
                   aria-hidden="true"
                 />
                 <span>{copiedKey ? 'Copied' : 'Copy key'}</span>
@@ -294,9 +294,9 @@ export function VerifierPane({ heroSecret }: VerifierPaneProps) {
             <button
               type="button"
               onClick={() => setShowQrWhenEnrolled(true)}
-              className="console-btn console-btn-secondary mt-3 h-8"
+              className="console-btn console-btn-secondary console-btn-sm mt-3"
             >
-              <HugeiconsIcon icon={QrCodeIcon} size={13} strokeWidth={1.8} aria-hidden="true" />
+              <HugeiconsIcon icon={QrCodeIcon} size={13} strokeWidth={1.9} aria-hidden="true" />
               <span>Show QR</span>
             </button>
           </div>
@@ -320,7 +320,10 @@ export function VerifierPane({ heroSecret }: VerifierPaneProps) {
                 onChange={setCodeInput}
                 ariaLabel="6-digit authenticator verification code"
               />
-              <button type="submit" className="console-btn console-btn-primary shrink-0">
+              <button
+                type="submit"
+                className="console-btn console-btn-primary console-btn-lg shrink-0"
+              >
                 {demo.enrolled ? 'Verify login' : 'Activate 2FA'}
               </button>
             </div>
@@ -349,7 +352,7 @@ export function VerifierPane({ heroSecret }: VerifierPaneProps) {
                     key={chip.label}
                     type="button"
                     onClick={() => setCodeInput(chip.code)}
-                    className="console-btn console-btn-secondary h-8"
+                    className="console-btn console-btn-secondary console-btn-sm"
                   >
                     <span className="text-[var(--color-muted)]">{chip.label}</span>
                     <span className="measured text-[var(--color-ink)]">{chip.code}</span>

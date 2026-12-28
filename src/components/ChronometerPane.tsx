@@ -185,16 +185,19 @@ export function ChronometerPane({
         </div>
 
         {/* Transport and drift controls */}
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-1.5">
           <button
             type="button"
             onClick={onToggleFreeze}
-            className="console-btn console-btn-secondary"
+            aria-pressed={isFrozen}
+            className={`console-btn console-btn-sm ${
+              isFrozen ? 'console-btn-primary' : 'console-btn-secondary'
+            }`}
           >
             <HugeiconsIcon
               icon={isFrozen ? PlayIcon : PauseIcon}
-              size={13}
-              strokeWidth={1.8}
+              size={12}
+              strokeWidth={1.9}
               aria-hidden="true"
             />
             <span>{isFrozen ? 'Resume' : 'Freeze'}</span>
@@ -203,21 +206,21 @@ export function ChronometerPane({
           <button
             type="button"
             onClick={onRegenerateSecret}
-            className="console-btn console-btn-secondary"
+            className="console-btn console-btn-secondary console-btn-sm"
           >
-            <HugeiconsIcon icon={RefreshIcon} size={13} strokeWidth={1.8} aria-hidden="true" />
+            <HugeiconsIcon icon={RefreshIcon} size={12} strokeWidth={1.9} aria-hidden="true" />
             <span>New secret</span>
           </button>
 
           <div
             role="group"
             aria-label="Clock offset adjustment"
-            className="inline-flex h-[34px] items-center divide-x divide-[var(--color-rule)] overflow-hidden rounded-[var(--radius-pill)] border border-[var(--color-rule-2)] bg-[var(--color-paper-3)]"
+            className="console-btn-group divide-x divide-[var(--color-rule)]"
           >
             <button
               type="button"
               onClick={() => onAdjustOffset(-config.period)}
-              className="measured h-full cursor-pointer px-2.5 text-xs text-[var(--color-muted)] transition-colors hover:bg-[var(--color-pill-active)] hover:text-[var(--color-ink)]"
+              className="console-btn-group-seg measured text-[var(--color-muted)]"
             >
               -{config.period}s
             </button>
@@ -225,10 +228,10 @@ export function ChronometerPane({
               type="button"
               onClick={() => onAdjustOffset(null)}
               title="Reset clock offset"
-              className={`measured h-full cursor-pointer px-2.5 text-xs transition-colors hover:bg-[var(--color-pill-active)] ${
+              className={`console-btn-group-seg measured font-medium ${
                 timeOffsetSec === 0
-                  ? 'font-medium text-[var(--color-ink)]'
-                  : 'font-medium text-[var(--color-accent)]'
+                  ? 'text-[var(--color-ink)]'
+                  : 'text-[var(--color-accent)]'
               }`}
             >
               {timeOffsetSec === 0
@@ -238,7 +241,7 @@ export function ChronometerPane({
             <button
               type="button"
               onClick={() => onAdjustOffset(config.period)}
-              className="measured h-full cursor-pointer px-2.5 text-xs text-[var(--color-muted)] transition-colors hover:bg-[var(--color-pill-active)] hover:text-[var(--color-ink)]"
+              className="console-btn-group-seg measured text-[var(--color-muted)]"
             >
               +{config.period}s
             </button>
