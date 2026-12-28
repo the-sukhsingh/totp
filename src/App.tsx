@@ -96,7 +96,7 @@ export function App() {
     <div id="top" className="min-h-screen bg-[var(--color-paper)] text-[var(--color-ink)]">
       <a
         href="#main-workbench"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-[var(--radius-pill)] focus:border focus:border-[var(--color-accent)] focus:bg-[var(--color-paper-2)] focus:px-3 focus:py-1.5 focus:text-xs"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-[var(--radius-pill)] focus:border focus:border-[var(--color-focus)] focus:bg-[var(--color-paper-2)] focus:px-3 focus:py-1.5 focus:text-xs"
       >
         Skip to workbench
       </a>

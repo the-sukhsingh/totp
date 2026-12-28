@@ -29,7 +29,7 @@
   --color-accent: oklch(54% 0.14 70);
   --color-accent-ink: oklch(98% 0.005 85);
   --color-accent-soft: oklch(93% 0.04 75);
-  --color-focus: oklch(54% 0.14 70);
+  --color-focus: oklch(48% 0.14 250);
   --color-cool: oklch(48% 0.14 250);
   --color-cool-soft: oklch(92% 0.035 250);
   --color-ok: oklch(44% 0.14 150);
