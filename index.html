@@ -4,11 +4,193 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f5f6f8" />
+    <meta name="color-scheme" content="light" />
+    <title>TOTP Lab: How TOTP Works (RFC 6238 Live Trace &amp; 2FA Verifier)</title>
     <meta
       name="description"
-      content="Interactive RFC 6238 TOTP workbench with live Web Crypto byte tracing and QR 2FA verification."
+      content="Learn how Time-Based One-Time Passwords (RFC 6238) work with a live Web Crypto byte tracer, 60-tick chronometer, and client-side QR 2FA verifier."
     />
-    <title>TOTP Lab, RFC 6238 Workbench</title>
+    <meta
+      name="keywords"
+      content="TOTP, RFC 6238, RFC 4226, HOTP, Time-Based One-Time Password, two-factor authentication, 2FA, HMAC-SHA1, HMAC-SHA256, dynamic truncation, otpauth QR code, Base32, authenticator debugger"
+    />
+    <meta name="author" content="TOTP Lab" />
+    <meta name="application-name" content="TOTP Lab" />
+    <meta
+      name="robots"
+      content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TOTP Lab" />
+    <meta property="og:locale" content="en_US" />
+    <meta
+      property="og:title"
+      content="TOTP Lab: How TOTP Works (RFC 6238 Live Trace &amp; 2FA Verifier)"
+    />
+    <meta
+      property="og:description"
+      content="Inspect Base32 keys, Unix time counters, HMAC digests, dynamic truncation, and modulo reduction live in your browser, and test QR 2FA login verification locally."
+    />
+    <meta property="og:image" content="/og-image.svg" />
+    <meta property="og:image:type" content="image/svg+xml" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="TOTP Lab chronometer dial, 5-stage RFC 6238 byte trace, and 2FA verifier"
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="TOTP Lab: How TOTP Works (RFC 6238 Live Trace &amp; 2FA Verifier)"
+    />
+    <meta
+      name="twitter:description"
+      content="Interactive RFC 6238 TOTP workbench with live Web Crypto byte tracing and local QR 2FA verification."
+    />
+    <meta name="twitter:image" content="/og-image.svg" />
+
+    <!-- Icons, Manifest, & AEO Discovery -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" type="text/plain" title="TOTP Lab LLM Reference" href="/llms.txt" />
+
+    <!-- Structured Data (SEO + AEO) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "TOTP Lab",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Any (Web Browser)",
+            "browserRequirements": "Requires Web Crypto API (crypto.subtle)",
+            "description": "Interactive RFC 6238 Time-Based One-Time Password (TOTP) workbench explaining Base32 keys, time counters, HMAC digests, dynamic truncation, modulo reduction, and local QR 2FA verification.",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "featureList": [
+              "Live 60-tick TOTP countdown chronometer with freeze and drift controls",
+              "5-stage interactive RFC 6238 byte trace for SHA-1, SHA-256, and SHA-512",
+              "6-digit and 8-digit code generation with 15s, 30s, or 60s time steps",
+              "Client-side otpauth://totp/ SVG QR provisioning and 2FA login verifier",
+              "Configurable +/-1 step clock skew window and replay-attack protection"
+            ]
+          },
+          {
+            "@type": "HowTo",
+            "name": "How Time-Based One-Time Passwords (TOTP / RFC 6238) Work",
+            "description": "Step-by-step computation of a synchronized 6- or 8-digit two-factor authentication token from a shared Base32 secret and Unix timestamp.",
+            "step": [
+              {
+                "@type": "HowToStep",
+                "position": 1,
+                "name": "Share a Base32 Secret Key",
+                "text": "The server and authenticator store one shared random key encoded in RFC 4648 Base32 and provisioned once via an otpauth://totp/ QR code."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 2,
+                "name": "Compute the Time Counter T",
+                "text": "Divide current Unix seconds minus epoch T0 by the step period (usually 30 seconds) using floor((UnixTime - T0) / Period) and encode T as an 8-byte big-endian integer."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 3,
+                "name": "Compute the HMAC Digest",
+                "text": "Hash the 8-byte counter T with the secret key K using HMAC-SHA-1, HMAC-SHA-256, or HMAC-SHA-512."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 4,
+                "name": "Apply Dynamic Truncation",
+                "text": "Use the low 4 bits of the last HMAC byte (lastByte & 0x0F) as an offset, slice 4 contiguous bytes, and mask the most significant bit with 0x7F to obtain a 31-bit integer."
+              },
+              {
+                "@type": "HowToStep",
+                "position": 5,
+                "name": "Reduce Modulo 10^Digits",
+                "text": "Take the 31-bit integer modulo 1,000,000 (for 6 digits) or 100,000,000 (for 8 digits) and zero-pad on the left."
+              }
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How does TOTP compute a 6-digit code from a shared secret?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Both the authenticator app and the server divide Unix seconds by the step interval (usually 30s) to get counter T, compute HMAC(secret, T), extract a 31-bit integer via dynamic truncation, and take that integer modulo 1,000,000."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is the difference between HOTP (RFC 4226) and TOTP (RFC 6238)?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "HOTP advances an explicit event counter stored on both client and server after each verification, whereas TOTP replaces that counter with an integer derived from synchronized Unix wall-clock time."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does dynamic truncation work in RFC 6238?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "The low 4 bits of the final HMAC byte pick an offset from 0 to 15. Four contiguous bytes starting at that offset are extracted and masked with 0x7F to form a non-negative 31-bit integer."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Why do servers allow a +/-1 step clock skew window?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Device clocks can drift slightly or users may submit a token just across a 30-second boundary. Checking T - 1, T, and T + 1 avoids false lockouts while keeping tokens short-lived."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What stops an attacker from reusing an intercepted TOTP code?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Replay protection records the counter T of the last accepted login and rejects any attempt matching that counter or an older step, even before the 30-second window expires."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do secrets or QR codes in TOTP Lab leave my browser?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. All Base32 decoding, HMAC calculation, QR rendering, and 2FA verification execute locally via the Web Crypto API (crypto.subtle) with zero backend calls."
+                }
+              }
+            ]
+          },
+          {
+            "@type": "TechArticle",
+            "headline": "How Time-Based One-Time Passwords (RFC 6238) Work",
+            "description": "Interactive technical breakdown of RFC 6238 TOTP, RFC 4226 dynamic truncation, and replay-safe 2FA server verification.",
+            "about": [
+              "Time-based one-time password",
+              "HMAC",
+              "RFC 6238",
+              "RFC 4226",
+              "Two-factor authentication"
+            ]
+          }
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -18,6 +200,24 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="max-width: 760px; margin: 40px auto; padding: 0 20px; font-family: system-ui, sans-serif; color: #181b20; line-height: 1.6;">
+        <h1>How TOTP Works (RFC 6238 Interactive Workbench)</h1>
+        <p>
+          <strong>TOTP Lab</strong> computes Time-Based One-Time Passwords (RFC 6238) locally in
+          your browser using the Web Crypto API and simulates scannable QR two-factor authentication.
+          Enable JavaScript to use the interactive chronometer, byte tracer, and verifier.
+        </p>
+        <h2>5 Steps of RFC 6238 Code Generation</h2>
+        <ol>
+          <li><strong>Shared Secret:</strong> A Base32 (RFC 4648) key exchanged once via an <code>otpauth://totp/</code> QR code.</li>
+          <li><strong>Counter:</strong> <code>T = floor((UnixTime - T0) / Period)</code> packed as an 8-byte big-endian integer.</li>
+          <li><strong>HMAC:</strong> Compute <code>HMAC-SHA1</code>, <code>HMAC-SHA256</code>, or <code>HMAC-SHA512</code> over <code>T</code> using the decoded secret bytes.</li>
+          <li><strong>Dynamic Truncation:</strong> Take <code>offset = lastByte &amp; 0x0F</code>, slice 4 bytes, and mask MSB with <code>0x7F</code> into a 31-bit integer.</li>
+          <li><strong>Modulo:</strong> Compute <code>binaryCode mod 10^digits</code> and zero-pad to 6 or 8 digits.</li>
+        </ol>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
