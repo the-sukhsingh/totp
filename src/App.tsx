@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { ArticlePage } from './components/ArticlePage';
 import { CaliberTracePane } from './components/CaliberTracePane';
 import { ChronometerPane } from './components/ChronometerPane';
@@ -124,63 +125,66 @@ export function App() {
   };
 
   return (
-    <div id="top" className="min-h-screen bg-[var(--color-paper)] text-[var(--color-ink)]">
-      <a
-        href="#main-workbench"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-[var(--radius-pill)] focus:border focus:border-[var(--color-focus)] focus:bg-[var(--color-paper-2)] focus:px-3 focus:py-1.5 focus:text-xs"
-      >
-        Skip to workbench
-      </a>
-
-      <Header currentPath={currentPath} onNavigate={navigate} />
-
-      {currentPath === '/article' ? (
-        <main id="main-workbench">
-          <ArticlePage onNavigateHome={() => navigate('/')} />
-        </main>
-      ) : (
-        <main
-          id="main-workbench"
-          className="mx-auto grid max-w-[1320px] gap-4 px-4 py-5 sm:px-8 lg:grid-cols-[400px_minmax(0,1fr)] lg:items-start"
+    <MotionConfig reducedMotion="user">
+      <div id="top" className="min-h-screen bg-[var(--color-paper)] text-[var(--color-ink)]">
+        <a
+          href="#main-workbench"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-[var(--radius-pill)] focus:border focus:border-[var(--color-focus)] focus:bg-[var(--color-paper-2)] focus:px-3 focus:py-1.5 focus:text-xs"
         >
-          <ChronometerPane
-            config={config}
-            trace={trace}
-            adjacentCodes={adjacentCodes}
-            secretError={secretError}
-            isFrozen={isFrozen}
-            timeOffsetSec={timeOffsetSec}
-            onUpdateConfig={(patch) => setConfig((prev) => ({ ...prev, ...patch }))}
-            onRegenerateSecret={() =>
-              setConfig((prev) => ({ ...prev, secret: generateRandomSecret(20) }))
-            }
-            onToggleFreeze={handleToggleFreeze}
-            onAdjustOffset={handleAdjustOffset}
-          />
+          Skip to workbench
+        </a>
 
-          <div className="flex min-w-0 flex-col gap-4">
-            <CaliberTracePane config={config} trace={trace} />
-            <VerifierPane heroSecret={config.secret} />
-            <FaqPane />
-          </div>
-        </main>
-      )}
+        <Header currentPath={currentPath} onNavigate={navigate} />
 
-      <footer className="border-t border-[var(--color-rule)] py-4 text-xs text-[var(--color-muted)]">
-        <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-2 px-4 sm:px-8">
-          <span>RFC 6238 and RFC 4226 Web Crypto implementation</span>
-          <div className="flex items-center gap-4">
-            <span>Client-side only; secrets never leave your browser</span>
-            <a
-              href="/llms.txt"
-              className="underline decoration-[var(--color-rule-2)] underline-offset-4 transition-colors hover:text-[var(--color-ink)]"
-            >
-              llms.txt
-            </a>
+        {currentPath === '/article' ? (
+          <main id="main-workbench" key="article" className="emil-enter">
+            <ArticlePage onNavigateHome={() => navigate('/')} />
+          </main>
+        ) : (
+          <main
+            id="main-workbench"
+            key="workbench"
+            className="emil-enter mx-auto grid max-w-[1320px] gap-4 px-4 py-5 sm:px-8 lg:grid-cols-[400px_minmax(0,1fr)] lg:items-start"
+          >
+            <ChronometerPane
+              config={config}
+              trace={trace}
+              adjacentCodes={adjacentCodes}
+              secretError={secretError}
+              isFrozen={isFrozen}
+              timeOffsetSec={timeOffsetSec}
+              onUpdateConfig={(patch) => setConfig((prev) => ({ ...prev, ...patch }))}
+              onRegenerateSecret={() =>
+                setConfig((prev) => ({ ...prev, secret: generateRandomSecret(20) }))
+              }
+              onToggleFreeze={handleToggleFreeze}
+              onAdjustOffset={handleAdjustOffset}
+            />
+
+            <div className="flex min-w-0 flex-col gap-4">
+              <CaliberTracePane config={config} trace={trace} />
+              <VerifierPane heroSecret={config.secret} />
+              <FaqPane />
+            </div>
+          </main>
+        )}
+
+        <footer className="border-t border-[var(--color-rule)] py-4 text-xs text-[var(--color-muted)]">
+          <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-2 px-4 sm:px-8">
+            <span>RFC 6238 and RFC 4226 Web Crypto implementation</span>
+            <div className="flex items-center gap-4">
+              <span>Client-side only; secrets never leave your browser</span>
+              <a
+                href="/llms.txt"
+                className="underline decoration-[var(--color-rule-2)] underline-offset-4 transition-colors hover:text-[var(--color-ink)]"
+              >
+                llms.txt
+              </a>
+            </div>
           </div>
-        </div>
-      </footer>
-    </div>
+        </footer>
+      </div>
+    </MotionConfig>
   );
 }
 

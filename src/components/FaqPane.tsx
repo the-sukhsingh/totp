@@ -63,7 +63,7 @@ export function FaqPane() {
                 className="shrink-0 text-[var(--color-muted)] transition-transform duration-[180ms] ease-out group-open:rotate-180"
               />
             </summary>
-            <p className="mt-2 max-w-[72ch] text-xs leading-relaxed text-[var(--color-ink-2)] sm:text-sm">
+            <p className="emil-enter mt-2 max-w-[72ch] text-xs leading-relaxed text-[var(--color-ink-2)] sm:text-sm">
               {item.answer}
             </p>
           </details>

@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
   ArrowDown01Icon,
@@ -173,7 +174,8 @@ export function ChronometerPane({
                 {trace ? formatCodeWithGap(trace.code) : '------'}
               </span>
               <span
-                className="measured mt-1.5 text-xs font-medium"
+                key={copiedTarget === 'code' ? 'copied' : 'live'}
+                className="emil-badge-morph measured mt-1.5 text-xs font-medium"
                 style={{
                   color: copiedTarget === 'code' ? 'var(--color-ok)' : arcColor,
                 }}
@@ -406,45 +408,55 @@ export function ChronometerPane({
             />
           </button>
 
-          {showIdentity && (
-            <div className="mt-2.5 grid grid-cols-2 gap-2.5">
-              <div>
-                <label
-                  htmlFor="caliber-issuer"
-                  className="mb-1 block text-xs text-[var(--color-muted)]"
-                >
-                  Issuer
-                </label>
-                <input
-                  id="caliber-issuer"
-                  name="issuer"
-                  type="text"
-                  value={config.issuer}
-                  onChange={(e) => onUpdateConfig({ issuer: e.target.value })}
-                  autoComplete="off"
-                  className="console-input w-full px-2.5 py-1.5 text-xs"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="caliber-account"
-                  className="mb-1 block text-xs text-[var(--color-muted)]"
-                >
-                  Account
-                </label>
-                <input
-                  id="caliber-account"
-                  name="account"
-                  type="text"
-                  value={config.accountName}
-                  onChange={(e) => onUpdateConfig({ accountName: e.target.value })}
-                  spellCheck={false}
-                  autoComplete="off"
-                  className="console-input measured w-full px-2.5 py-1.5 text-xs"
-                />
-              </div>
-            </div>
-          )}
+          <AnimatePresence initial={false}>
+            {showIdentity && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+                className="overflow-hidden"
+              >
+                <div className="mt-2.5 grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label
+                      htmlFor="caliber-issuer"
+                      className="mb-1 block text-xs text-[var(--color-muted)]"
+                    >
+                      Issuer
+                    </label>
+                    <input
+                      id="caliber-issuer"
+                      name="issuer"
+                      type="text"
+                      value={config.issuer}
+                      onChange={(e) => onUpdateConfig({ issuer: e.target.value })}
+                      autoComplete="off"
+                      className="console-input w-full px-2.5 py-1.5 text-xs"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      htmlFor="caliber-account"
+                      className="mb-1 block text-xs text-[var(--color-muted)]"
+                    >
+                      Account
+                    </label>
+                    <input
+                      id="caliber-account"
+                      name="account"
+                      type="text"
+                      value={config.accountName}
+                      onChange={(e) => onUpdateConfig({ accountName: e.target.value })}
+                      spellCheck={false}
+                      autoComplete="off"
+                      className="console-input measured w-full px-2.5 py-1.5 text-xs"
+                    />
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
     </aside>

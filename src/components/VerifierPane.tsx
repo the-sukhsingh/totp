@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import {
   AlertCircleIcon,
@@ -341,63 +342,87 @@ export function VerifierPane({ heroSecret }: VerifierPaneProps) {
                 : 'No phone handy? Fill from virtual authenticator'}
             </button>
 
-            {showVirtualPhone && previewCodes && (
-              <div className="mt-2.5 flex flex-wrap gap-2">
-                {[
-                  { label: '-30s', code: previewCodes.prev },
-                  { label: 'Now', code: previewCodes.curr },
-                  { label: '+30s', code: previewCodes.next },
-                ].map((chip) => (
-                  <button
-                    key={chip.label}
-                    type="button"
-                    onClick={() => setCodeInput(chip.code)}
-                    className="console-btn console-btn-secondary console-btn-sm"
-                  >
-                    <span className="text-[var(--color-muted)]">{chip.label}</span>
-                    <span className="measured text-[var(--color-ink)]">{chip.code}</span>
-                  </button>
-                ))}
-              </div>
-            )}
+            <AnimatePresence initial={false}>
+              {showVirtualPhone && previewCodes && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
+                  className="overflow-hidden"
+                >
+                  <div className="mt-2.5 flex flex-wrap gap-2">
+                    {[
+                      { label: '-30s', code: previewCodes.prev },
+                      { label: 'Now', code: previewCodes.curr },
+                      { label: '+30s', code: previewCodes.next },
+                    ].map((chip, idx) => (
+                      <motion.button
+                        key={chip.label}
+                        type="button"
+                        onClick={() => setCodeInput(chip.code)}
+                        initial={{ opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                          duration: 0.16,
+                          delay: idx * 0.035,
+                          ease: [0.23, 1, 0.32, 1],
+                        }}
+                        className="console-btn console-btn-secondary console-btn-sm"
+                      >
+                        <span className="text-[var(--color-muted)]">{chip.label}</span>
+                        <span className="measured text-[var(--color-ink)]">{chip.code}</span>
+                      </motion.button>
+                    ))}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
           <div aria-live="polite" className="mt-3">
-            {feedback && (
-              <div
-                className="flex items-start gap-2 rounded-[var(--radius-pill)] border p-3 text-xs"
-                style={{
-                  borderColor:
-                    feedback.type === 'success'
-                      ? 'var(--color-ok)'
-                      : feedback.type === 'warn'
-                        ? 'var(--color-accent)'
-                        : 'var(--color-bad)',
-                  backgroundColor:
-                    feedback.type === 'success'
-                      ? 'var(--color-ok-soft)'
-                      : feedback.type === 'warn'
-                        ? 'var(--color-accent-soft)'
-                        : 'var(--color-bad-soft)',
-                  color: 'var(--color-ink)',
-                }}
-              >
-                <HugeiconsIcon
-                  icon={
-                    feedback.type === 'success'
-                      ? CheckmarkCircle02Icon
-                      : feedback.type === 'warn'
-                        ? AlertCircleIcon
-                        : CancelCircleIcon
-                  }
-                  size={15}
-                  strokeWidth={1.8}
-                  className="mt-0.5 shrink-0"
-                  aria-hidden="true"
-                />
-                <span>{feedback.message}</span>
-              </div>
-            )}
+            <AnimatePresence mode="popLayout">
+              {feedback && (
+                <motion.div
+                  key={`${feedback.type}:${feedback.message}`}
+                  initial={{ opacity: 0, scale: 0.96, y: 4 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.97, y: -2 }}
+                  transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+                  className="flex items-start gap-2 rounded-[var(--radius-pill)] border p-3 text-xs"
+                  style={{
+                    borderColor:
+                      feedback.type === 'success'
+                        ? 'var(--color-ok)'
+                        : feedback.type === 'warn'
+                          ? 'var(--color-accent)'
+                          : 'var(--color-bad)',
+                    backgroundColor:
+                      feedback.type === 'success'
+                        ? 'var(--color-ok-soft)'
+                        : feedback.type === 'warn'
+                          ? 'var(--color-accent-soft)'
+                          : 'var(--color-bad-soft)',
+                    color: 'var(--color-ink)',
+                  }}
+                >
+                  <HugeiconsIcon
+                    icon={
+                      feedback.type === 'success'
+                        ? CheckmarkCircle02Icon
+                        : feedback.type === 'warn'
+                          ? AlertCircleIcon
+                          : CancelCircleIcon
+                    }
+                    size={15}
+                    strokeWidth={1.8}
+                    className="mt-0.5 shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span>{feedback.message}</span>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </div>
 
@@ -443,32 +468,38 @@ export function VerifierPane({ heroSecret }: VerifierPaneProps) {
               <p className="mt-1.5 text-xs text-[var(--color-muted)]">No attempts yet.</p>
             ) : (
               <ul className="mt-2 space-y-1.5">
-                {demo.verificationLog.map((entry) => (
-                  <li
-                    key={entry.id}
-                    className="flex items-center justify-between gap-2 text-xs"
-                  >
-                    <span
-                      className="measured truncate text-[var(--color-ink-2)]"
-                      title={entry.detail}
+                <AnimatePresence initial={false}>
+                  {demo.verificationLog.map((entry) => (
+                    <motion.li
+                      key={entry.id}
+                      initial={{ opacity: 0, y: -6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.18, ease: [0.23, 1, 0.32, 1] }}
+                      className="flex items-center justify-between gap-2 text-xs"
                     >
-                      {entry.code}
-                    </span>
-                    <span
-                      className="shrink-0 font-medium"
-                      style={{
-                        color:
-                          entry.status === 'accepted' ? 'var(--color-ok)' : 'var(--color-bad)',
-                      }}
-                    >
-                      {entry.status === 'accepted'
-                        ? 'Accepted'
-                        : entry.status === 'rejected_replay'
-                          ? 'Replay'
-                          : 'Denied'}
-                    </span>
-                  </li>
-                ))}
+                      <span
+                        className="measured truncate text-[var(--color-ink-2)]"
+                        title={entry.detail}
+                      >
+                        {entry.code}
+                      </span>
+                      <span
+                        className="shrink-0 font-medium"
+                        style={{
+                          color:
+                            entry.status === 'accepted' ? 'var(--color-ok)' : 'var(--color-bad)',
+                        }}
+                      >
+                        {entry.status === 'accepted'
+                          ? 'Accepted'
+                          : entry.status === 'rejected_replay'
+                            ? 'Replay'
+                            : 'Denied'}
+                      </span>
+                    </motion.li>
+                  ))}
+                </AnimatePresence>
               </ul>
             )}
           </div>
