@@ -1,3 +1,5 @@
+import { routeHref } from '../lib/utils';
+
 interface HeaderProps {
   currentPath: '/' | '/article';
   onNavigate: (path: '/' | '/article') => void;
@@ -11,7 +13,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
       <div className="mx-auto flex h-14 max-w-[1320px] items-center justify-between gap-4 px-4 sm:px-8">
         {/* Brand mark */}
         <a
-          href="/"
+          href={routeHref('/')}
           onClick={(e) => {
             e.preventDefault();
             onNavigate('/');
@@ -47,7 +49,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
         {/* Right actions: Read article link + red dot link to sukhjitsingh.tech */}
         <div className="flex items-center gap-5">
           <a
-            href={isArticle ? '/' : '/article'}
+            href={routeHref(isArticle ? '/' : '/article')}
             onClick={(e) => {
               e.preventDefault();
               onNavigate(isArticle ? '/' : '/article');

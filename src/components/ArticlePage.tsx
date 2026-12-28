@@ -1,5 +1,6 @@
 import { HugeiconsIcon } from '@hugeicons/react';
 import { ArrowLeft01Icon, ArrowRight01Icon } from '@hugeicons/core-free-icons';
+import { routeHref } from '../lib/utils';
 
 interface ArticlePageProps {
   onNavigateHome: () => void;
@@ -15,7 +16,7 @@ export function ArticlePage({ onNavigateHome }: ArticlePageProps) {
       <aside className="console-panel flex flex-col gap-5 p-5 sm:p-6 lg:sticky lg:top-[76px]">
         <div className="flex items-center justify-between gap-2">
           <a
-            href="/"
+            href={routeHref('/')}
             onClick={(e) => {
               e.preventDefault();
               onNavigateHome();
@@ -752,7 +753,7 @@ export function ArticlePage({ onNavigateHome }: ArticlePageProps) {
             </p>
           </div>
           <a
-            href="/"
+            href={routeHref('/')}
             onClick={(e) => {
               e.preventDefault();
               onNavigateHome();

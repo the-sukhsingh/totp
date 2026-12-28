@@ -8,14 +8,11 @@ import { Header } from './components/Header';
 import { VerifierPane } from './components/VerifierPane';
 import { generateRandomSecret, isValidBase32 } from './lib/base32';
 import { computeTotpTrace, type TotpConfig, type TotpTrace } from './lib/totp';
-
-function normalizePath(pathname: string): '/' | '/article' {
-  return pathname.replace(/\/+$/, '') === '/article' ? '/article' : '/';
-}
+import { assetHref, normalizeAppPath, routeHref } from './lib/utils';
 
 export function App() {
   const [currentPath, setCurrentPath] = useState<'/' | '/article'>(() =>
-    normalizePath(window.location.pathname),
+    normalizeAppPath(window.location.pathname),
   );
   const [config, setConfig] = useState<TotpConfig>(() => ({
     secret: generateRandomSecret(20),
@@ -28,7 +25,7 @@ export function App() {
 
   useEffect(() => {
     const handlePopState = () => {
-      setCurrentPath(normalizePath(window.location.pathname));
+      setCurrentPath(normalizeAppPath(window.location.pathname));
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -43,7 +40,7 @@ export function App() {
 
   const navigate = (to: '/' | '/article') => {
     if (to === currentPath) return;
-    window.history.pushState(null, '', to);
+    window.history.pushState(null, '', routeHref(to));
     setCurrentPath(to);
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
@@ -175,7 +172,7 @@ export function App() {
             <div className="flex items-center gap-4">
               <span>Client-side only; secrets never leave your browser</span>
               <a
-                href="/llms.txt"
+                href={assetHref('llms.txt')}
                 className="underline decoration-[var(--color-rule-2)] underline-offset-4 transition-colors hover:text-[var(--color-ink)]"
               >
                 llms.txt
