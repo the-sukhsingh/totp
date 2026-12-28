@@ -1,0 +1,10 @@
+node_modules
+dist
+.DS_Store
+*.local
+*.tsbuildinfo
+.impeccable/review
+.impeccable/mocks
+.impeccable/questions
+.impeccable/config.local.json
+.hallmark
