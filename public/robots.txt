@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://the-sukhsingh.github.io/totp/sitemap.xml
+
 # Search & Answer Engines
 User-agent: Googlebot
 Allow: /

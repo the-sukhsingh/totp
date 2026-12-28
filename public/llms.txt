@@ -20,5 +20,6 @@ TOTP Lab explains how authenticator apps (Google Authenticator, Authy, 1Password
 
 ## Full Specification & Article
 
-- Interactive article with diagrams: `/article`
-- Detailed markdown reference: `/llms-full.txt`
+- Live workbench: https://the-sukhsingh.github.io/totp/
+- Interactive article with diagrams: https://the-sukhsingh.github.io/totp/article
+- Detailed markdown reference: https://the-sukhsingh.github.io/totp/llms-full.txt
