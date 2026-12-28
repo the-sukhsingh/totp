@@ -1,0 +1,119 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Console (deal 2/3, seed totp-authenticator-lab-live-a36a·e64bdbeb·2026-12-28·r0) · redesign: full
+ * nav: top bar · signature: 12-tick chronometer and synchronized byte trace · states: live, frozen, enrolled, replay · console: paper · modes: light
+ * axes: light/grotesk-sans/chromatic-amber · posture: restrained · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, simplified to Console paper light mode only so every surface reads effortlessly */
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css" layer(base);
+
+.measured {
+  font-family: var(--font-outlier);
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+.console-panel {
+  background-color: var(--color-paper-2);
+  color: var(--color-ink);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-card);
+}
+
+.console-well {
+  background-color: var(--color-well);
+  color: var(--color-ink);
+  border: var(--rule-hair) solid var(--color-rule);
+  border-radius: var(--radius-pill);
+}
+
+.console-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  height: 34px;
+  padding: 0 var(--space-sm);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color var(--dur-short) var(--ease-out),
+    border-color var(--dur-short) var(--ease-out),
+    color var(--dur-short) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
+}
+
+.console-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.console-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.console-btn-primary {
+  height: 40px;
+  padding: 0 var(--space-md);
+  background-color: var(--color-accent);
+  border: var(--rule-hair) solid var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.console-btn-secondary {
+  background-color: var(--color-paper-3);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  color: var(--color-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .console-btn-primary:hover:not(:disabled) {
+    filter: brightness(0.94);
+  }
+  .console-btn-secondary:hover:not(:disabled) {
+    background-color: var(--color-pill-active);
+    border-color: var(--color-ink-2);
+  }
+}
+
+.console-input {
+  background-color: var(--color-well);
+  border: var(--rule-hair) solid var(--color-rule-2);
+  border-radius: var(--radius-pill);
+  color: var(--color-ink);
+  transition: border-color var(--dur-micro) var(--ease-out);
+}
+
+.console-input:focus-within,
+.console-input:focus {
+  border-color: var(--color-ink-2);
+}
+
+.dial-arc {
+  transition: stroke-dashoffset 140ms linear, stroke var(--dur-short) var(--ease-out);
+}
+
+.stage-pane {
+  opacity: 1;
+  transition: opacity var(--dur-micro) var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .console-btn,
+  .console-input,
+  .dial-arc,
+  .stage-pane {
+    transition: none;
+  }
+  .console-btn:active:not(:disabled) {
+    transform: none;
+  }
+}
