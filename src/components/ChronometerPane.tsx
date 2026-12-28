@@ -31,7 +31,7 @@ function formatCodeWithGap(code: string): string {
   return `${code.slice(0, half)} ${code.slice(half)}`;
 }
 
-const DIAL_RADIUS = 96;
+const DIAL_RADIUS = 92;
 const DIAL_CIRCUMFERENCE = 2 * Math.PI * DIAL_RADIUS;
 
 export function ChronometerPane({
@@ -51,20 +51,22 @@ export function ChronometerPane({
   );
   const [showIdentity, setShowIdentity] = useState(false);
 
-  // 12 clean watchmaker index ticks
+  // 60 precision watchmaker index ticks
   const ticks = useMemo(
     () =>
-      Array.from({ length: 12 }, (_, i) => {
-        const angle = (i * 30 - 90) * (Math.PI / 180);
-        const isCardinal = i % 3 === 0;
+      Array.from({ length: 60 }, (_, i) => {
+        const angle = (i * 6 - 90) * (Math.PI / 180);
+        const isCardinal = i % 15 === 0;
+        const isMajor = i % 5 === 0;
         const rOuter = 110;
-        const rInner = isCardinal ? 102 : 105;
+        const rInner = isCardinal ? 102 : isMajor ? 104 : 107;
         return {
           x1: 120 + rInner * Math.cos(angle),
           y1: 120 + rInner * Math.sin(angle),
           x2: 120 + rOuter * Math.cos(angle),
           y2: 120 + rOuter * Math.sin(angle),
           isCardinal,
+          isMajor,
         };
       }),
     [],
@@ -107,17 +109,9 @@ export function ChronometerPane({
       </div>
 
       {/* Chronometer Dial */}
-          <div className="flex flex-col items-center">
-        <div className="relative h-[204px] w-[204px]">
+      <div className="flex flex-col items-center">
+        <div className="relative h-[208px] w-[208px] rounded-full border border-[var(--color-rule)] bg-[var(--color-btn-secondary)] shadow-[var(--shadow-btn-secondary)]">
           <svg viewBox="0 0 240 240" className="h-full w-full" aria-hidden="true">
-            <circle
-              cx="120"
-              cy="120"
-              r="112"
-              fill="none"
-              stroke="var(--color-rule)"
-              strokeWidth="1"
-            />
             {ticks.map((t, idx) => (
               <line
                 key={idx}
@@ -126,7 +120,8 @@ export function ChronometerPane({
                 x2={t.x2}
                 y2={t.y2}
                 stroke={t.isCardinal ? 'var(--color-ink-2)' : 'var(--color-rule-2)'}
-                strokeWidth={t.isCardinal ? '1.5' : '1'}
+                strokeWidth={t.isCardinal ? '1.35' : t.isMajor ? '1.05' : '0.75'}
+                opacity={t.isMajor ? 1 : 0.6}
               />
             ))}
             <circle
@@ -134,8 +129,17 @@ export function ChronometerPane({
               cy="120"
               r={DIAL_RADIUS}
               fill="none"
-              stroke="var(--color-rule)"
+              stroke="var(--color-well)"
               strokeWidth="3.5"
+            />
+            <circle
+              cx="120"
+              cy="120"
+              r="83"
+              fill="none"
+              stroke="var(--color-rule)"
+              strokeWidth="0.75"
+              opacity="0.65"
             />
             <circle
               cx="120"
@@ -152,33 +156,33 @@ export function ChronometerPane({
             />
           </svg>
 
-          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
             <button
               type="button"
               onClick={() => trace && handleCopy(trace.code, 'code')}
               disabled={!trace}
+              title="Click to copy code"
               aria-label="Copy current TOTP code"
-              className="group pointer-events-auto flex cursor-pointer flex-col items-center rounded-full px-3 py-1 transition-transform duration-[120ms] ease-out active:scale-[0.97]"
+              className="pointer-events-auto flex h-[138px] w-[138px] cursor-pointer flex-col items-center justify-center rounded-full text-center transition-[background-color,transform] duration-[120ms] ease-out hover:bg-[var(--color-well)]/75 active:scale-[0.97]"
             >
               <span
-                className={`measured font-medium tracking-[0.02em] text-[var(--color-ink)] ${
-                  config.digits === 8 ? 'text-[23px]' : 'text-[30px]'
+                className={`measured font-medium tracking-[0.03em] text-[var(--color-ink)] ${
+                  config.digits === 8 ? 'text-[21px]' : 'text-[29px]'
                 }`}
               >
                 {trace ? formatCodeWithGap(trace.code) : '------'}
               </span>
-              <span className="measured mt-1 text-xs" style={{ color: arcColor }}>
-                {trace ? `${trace.remainingSec}s` : '--'}
-                {isFrozen ? ' (frozen)' : ''}
-              </span>
-              <span className="mt-1.5 inline-flex items-center gap-1 rounded-[var(--radius-pill)] border border-transparent px-2 py-0.5 text-xs text-[var(--color-muted)] transition-[background-color,border-color,color,box-shadow] duration-[120ms] ease-out group-hover:border-[var(--color-rule-2)] group-hover:bg-[var(--color-btn-secondary)] group-hover:text-[var(--color-ink)] group-hover:shadow-[var(--shadow-btn-secondary)]">
-                <HugeiconsIcon
-                  icon={copiedTarget === 'code' ? Tick01Icon : Copy01Icon}
-                  size={12}
-                  strokeWidth={1.8}
-                  aria-hidden="true"
-                />
-                <span>{copiedTarget === 'code' ? 'Copied' : 'Copy'}</span>
+              <span
+                className="measured mt-1.5 text-xs font-medium"
+                style={{
+                  color: copiedTarget === 'code' ? 'var(--color-ok)' : arcColor,
+                }}
+              >
+                {copiedTarget === 'code'
+                  ? 'Copied'
+                  : trace
+                    ? `${trace.remainingSec}s${isFrozen ? ' (frozen)' : ' left'}`
+                    : '--'}
               </span>
             </button>
           </div>
