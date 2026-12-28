@@ -63,7 +63,7 @@ export function Header({ currentPath, onNavigate }: HeaderProps) {
             rel="noopener noreferrer"
             aria-label="Visit sukhjitsingh.tech"
             title="sukhjitsingh.tech"
-            className="inline-block size-5 shrink-0 rounded-full bg-red-500 transition-transform duration-[120ms] ease-out hover:scale-110 active:scale-95"
+            className="header-dot-link inline-block size-5 shrink-0 rounded-full bg-red-500"
           />
         </div>
       </div>

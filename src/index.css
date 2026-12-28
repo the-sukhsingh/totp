@@ -163,10 +163,60 @@
 
 .stage-pane {
   opacity: 1;
-  transition: opacity var(--dur-micro) var(--ease-out);
+  transform: translateY(0);
+  filter: blur(0px);
+  transition:
+    opacity var(--dur-short) var(--ease-out),
+    transform var(--dur-short) var(--ease-out),
+    filter var(--dur-short) var(--ease-out);
 
   @starting-style {
     opacity: 0;
+    transform: translateY(4px);
+    filter: blur(2px);
+  }
+}
+
+.emil-enter {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--dur-short) var(--ease-out),
+    transform var(--dur-short) var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+
+.emil-badge-morph {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0px);
+  transition:
+    opacity var(--dur-micro) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out),
+    filter var(--dur-micro) var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.96);
+    filter: blur(2px);
+  }
+}
+
+.header-dot-link {
+  transition: transform var(--dur-micro) var(--ease-out);
+}
+
+.header-dot-link:active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .header-dot-link:hover {
+    transform: scale(1.1);
   }
 }
 
@@ -175,11 +225,20 @@
   .console-btn-group-seg,
   .console-input,
   .dial-arc,
-  .stage-pane {
+  .header-dot-link {
     transition: none;
   }
+  .stage-pane,
+  .emil-enter,
+  .emil-badge-morph {
+    transform: none;
+    filter: none;
+    transition: opacity var(--dur-micro) ease;
+  }
   .console-btn:active:not(:disabled),
-  .console-btn-group-seg:active:not(:disabled) {
+  .console-btn-group-seg:active:not(:disabled),
+  .header-dot-link:active,
+  .header-dot-link:hover {
     transform: none;
   }
 }

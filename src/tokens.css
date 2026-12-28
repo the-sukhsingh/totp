@@ -11,9 +11,9 @@
   --text-section: 1.2rem;
   --text-title: 1rem;
   --text-lead: 1rem;
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --color-error: oklch(50% 0.17 25);
   --color-success: oklch(44% 0.14 150);
   --color-paper: oklch(96.5% 0.004 250);
