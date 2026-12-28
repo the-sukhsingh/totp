@@ -152,13 +152,13 @@ export function ChronometerPane({
             />
           </svg>
 
-          <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
+          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
             <button
               type="button"
               onClick={() => trace && handleCopy(trace.code, 'code')}
               disabled={!trace}
               aria-label="Copy current TOTP code"
-              className="group flex cursor-pointer flex-col items-center rounded-[var(--radius-pill)] px-3 py-1.5 transition-colors hover:bg-[var(--color-paper-3)]"
+              className="group pointer-events-auto flex cursor-pointer flex-col items-center rounded-full px-3 py-1 transition-transform duration-[120ms] ease-out active:scale-[0.97]"
             >
               <span
                 className={`measured font-medium tracking-[0.02em] text-[var(--color-ink)] ${
@@ -171,7 +171,7 @@ export function ChronometerPane({
                 {trace ? `${trace.remainingSec}s` : '--'}
                 {isFrozen ? ' (frozen)' : ''}
               </span>
-              <span className="mt-1.5 inline-flex items-center gap-1 text-xs text-[var(--color-muted)] group-hover:text-[var(--color-ink)]">
+              <span className="mt-1.5 inline-flex items-center gap-1 rounded-[var(--radius-pill)] border border-transparent px-2 py-0.5 text-xs text-[var(--color-muted)] transition-[background-color,border-color,color,box-shadow] duration-[120ms] ease-out group-hover:border-[var(--color-rule-2)] group-hover:bg-[var(--color-btn-secondary)] group-hover:text-[var(--color-ink)] group-hover:shadow-[var(--shadow-btn-secondary)]">
                 <HugeiconsIcon
                   icon={copiedTarget === 'code' ? Tick01Icon : Copy01Icon}
                   size={12}
