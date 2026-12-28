@@ -9,71 +9,123 @@ export function ArticlePage({ onNavigateHome }: ArticlePageProps) {
   return (
     <article
       aria-label="How Time-Based One-Time Passwords Work"
-      className="mx-auto max-w-[920px] px-4 py-8 sm:px-8 sm:py-10"
+      className="mx-auto grid max-w-[1320px] gap-4 px-4 py-5 sm:px-8 lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start"
     >
-      {/* Top breadcrumb */}
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <a
-          href="/"
-          onClick={(e) => {
-            e.preventDefault();
-            onNavigateHome();
-          }}
-          className="console-btn console-btn-secondary console-btn-sm no-underline"
-        >
-          <HugeiconsIcon icon={ArrowLeft01Icon} size={13} strokeWidth={1.9} aria-hidden="true" />
-          <span>Back to workbench</span>
-        </a>
-        <span className="measured text-xs text-[var(--color-muted)]">
-          RFC 6238, RFC 4226, RFC 4648
-        </span>
-      </div>
+      {/* Left sticky article rail */}
+      <aside className="console-panel flex flex-col gap-5 p-5 sm:p-6 lg:sticky lg:top-[76px]">
+        <div className="flex items-center justify-between gap-2">
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigateHome();
+            }}
+            className="console-btn console-btn-secondary console-btn-sm no-underline"
+          >
+            <HugeiconsIcon icon={ArrowLeft01Icon} size={13} strokeWidth={1.9} aria-hidden="true" />
+            <span>Back to workbench</span>
+          </a>
+        </div>
 
-      {/* Article header card */}
-      <header className="console-panel p-6 sm:p-8">
-        <p className="text-xs font-medium text-[var(--color-cool)]">Technical guide</p>
-        <h1 className="mt-2 max-w-[26ch] text-2xl font-medium tracking-[-0.03em] text-[var(--color-ink)] sm:text-[2rem]">
-          How Time-Based One-Time Passwords (TOTP) Work Under the Hood
-        </h1>
-        <p className="mt-3 max-w-[65ch] text-base leading-relaxed text-[var(--color-ink-2)]">
-          Every 30 seconds, your phone generates a fresh 6-digit login code while completely
-          offline, and the server arrives at the exact same digits without ever talking to your
-          device. Here is the complete cryptographic chain defined by RFC 6238.
-        </p>
+        <nav aria-label="Article sections" className="border-t border-[var(--color-rule)] pt-3">
+          <div className="mb-2 text-xs font-medium text-[var(--color-muted)]">Contents</div>
+          <ol className="divide-y divide-[var(--color-rule)] text-xs">
+            <li>
+              <a
+                href="#sec-secret"
+                className="block py-2 text-[var(--color-ink-2)] no-underline transition-colors hover:text-[var(--color-ink)]"
+              >
+                1. Shared secret provisioning
+              </a>
+            </li>
+            <li>
+              <a
+                href="#sec-counter"
+                className="block py-2 text-[var(--color-ink-2)] no-underline transition-colors hover:text-[var(--color-ink)]"
+              >
+                2. Quantizing time to counter T
+              </a>
+            </li>
+            <li>
+              <a
+                href="#sec-hmac"
+                className="block py-2 text-[var(--color-ink-2)] no-underline transition-colors hover:text-[var(--color-ink)]"
+              >
+                3. HMAC &amp; dynamic truncation
+              </a>
+            </li>
+            <li>
+              <a
+                href="#sec-security"
+                className="block py-2 text-[var(--color-ink-2)] no-underline transition-colors hover:text-[var(--color-ink)]"
+              >
+                4. Clock skew &amp; replay guard
+              </a>
+            </li>
+          </ol>
+        </nav>
 
-        <div className="mt-6 grid gap-3 border-t border-[var(--color-rule)] pt-5 sm:grid-cols-3">
-          <div className="rounded-[var(--radius-pill)] border border-[var(--color-rule)] bg-[var(--color-well)] px-3.5 py-2.5">
-            <div className="text-xs text-[var(--color-muted)]">Core formula</div>
-            <div className="measured mt-0.5 text-xs font-medium text-[var(--color-ink)]">
-              Truncate(HMAC(K, T)) mod 10^d
-            </div>
+        <div className="divide-y divide-[var(--color-rule)] border-t border-[var(--color-rule)] text-xs">
+          <div className="flex items-center justify-between py-2.5">
+            <span className="text-[var(--color-muted)]">TOTP spec</span>
+            <span className="measured font-medium text-[var(--color-ink)]">RFC 6238</span>
           </div>
-          <div className="rounded-[var(--radius-pill)] border border-[var(--color-rule)] bg-[var(--color-well)] px-3.5 py-2.5">
-            <div className="text-xs text-[var(--color-muted)]">Default time step</div>
-            <div className="measured mt-0.5 text-xs font-medium text-[var(--color-ink)]">
-              30 seconds (T0 = 0)
-            </div>
+          <div className="flex items-center justify-between py-2.5">
+            <span className="text-[var(--color-muted)]">HOTP base</span>
+            <span className="measured font-medium text-[var(--color-ink)]">RFC 4226</span>
           </div>
-          <div className="rounded-[var(--radius-pill)] border border-[var(--color-rule)] bg-[var(--color-well)] px-3.5 py-2.5">
-            <div className="text-xs text-[var(--color-muted)]">Supported hashes</div>
-            <div className="measured mt-0.5 text-xs font-medium text-[var(--color-ink)]">
-              SHA-1, SHA-256, SHA-512
-            </div>
+          <div className="flex items-center justify-between pt-2.5">
+            <span className="text-[var(--color-muted)]">Key encoding</span>
+            <span className="measured font-medium text-[var(--color-ink)]">RFC 4648</span>
           </div>
         </div>
-      </header>
+      </aside>
 
-      {/* Main article body */}
-      <div className="mt-6 space-y-6">
+      {/* Main reading column */}
+      <div className="min-w-0 space-y-4">
+        {/* Article header card */}
+        <header className="console-panel p-6 sm:p-8">
+          <p className="text-xs font-medium text-[var(--color-cool)]">Technical guide</p>
+          <h1 className="mt-2 max-w-none text-2xl font-medium tracking-[-0.03em] text-[var(--color-ink)] sm:text-[2rem]">
+            How Time-Based One-Time Passwords (TOTP) Work Under the Hood
+          </h1>
+          <p className="mt-3 max-w-none text-[15px] leading-relaxed text-[var(--color-ink-2)]">
+            Every 30 seconds, your phone generates a fresh 6-digit login code while completely
+            offline, and the server arrives at the exact same digits without ever talking to your
+            device. Here is the complete cryptographic chain defined by RFC 6238.
+          </p>
+
+          <div className="mt-6 grid gap-3 border-t border-[var(--color-rule)] pt-5 sm:grid-cols-3">
+            <div className="rounded-[var(--radius-pill)] border border-[var(--color-rule)] bg-[var(--color-well)] px-3.5 py-2.5">
+              <div className="text-xs text-[var(--color-muted)]">Core formula</div>
+              <div className="measured mt-0.5 text-xs font-medium text-[var(--color-ink)]">
+                Truncate(HMAC(K, T)) mod 10^d
+              </div>
+            </div>
+            <div className="rounded-[var(--radius-pill)] border border-[var(--color-rule)] bg-[var(--color-well)] px-3.5 py-2.5">
+              <div className="text-xs text-[var(--color-muted)]">Default time step</div>
+              <div className="measured mt-0.5 text-xs font-medium text-[var(--color-ink)]">
+                30 seconds (T0 = 0)
+              </div>
+            </div>
+            <div className="rounded-[var(--radius-pill)] border border-[var(--color-rule)] bg-[var(--color-well)] px-3.5 py-2.5">
+              <div className="text-xs text-[var(--color-muted)]">Supported hashes</div>
+              <div className="measured mt-0.5 text-xs font-medium text-[var(--color-ink)]">
+                SHA-1, SHA-256, SHA-512
+              </div>
+            </div>
+          </div>
+        </header>
+
         {/* Section 1 */}
-        <section className="console-panel p-6 sm:p-8">
+        <section id="sec-secret" className="console-panel scroll-mt-20 p-6 sm:p-8">
           <div className="flex items-baseline justify-between gap-2">
-            <h2 className="text-xl font-medium tracking-[-0.02em] text-[var(--color-ink)]">
+            <h2 className="max-w-none text-xl font-medium tracking-[-0.02em] text-[var(--color-ink)]">
               1. One shared secret exchanged once
             </h2>
-            <span className="measured text-xs text-[var(--color-muted)]">Stage 1</span>
+            <span className="measured shrink-0 text-xs text-[var(--color-muted)]">Stage 1</span>
           </div>
-          <p className="mt-3 max-w-[65ch] text-sm leading-[1.7] text-[var(--color-ink-2)]">
+          <p className="mt-3 max-w-none text-sm leading-[1.7] text-[var(--color-ink-2)]">
             TOTP relies on symmetric cryptography. When you enable two-factor authentication, the
             server generates a cryptographically random byte array, typically 20 bytes (160 bits)
             for HMAC-SHA-1, and encodes it using RFC 4648 Base32 (the uppercase alphabet{' '}
@@ -82,7 +134,7 @@ export function ArticlePage({ onNavigateHome }: ArticlePageProps) {
             without confusing <span className="measured text-xs">0/O</span> or{' '}
             <span className="measured text-xs">1/I</span>.
           </p>
-          <p className="mt-3 max-w-[65ch] text-sm leading-[1.7] text-[var(--color-ink-2)]">
+          <p className="mt-3 max-w-none text-sm leading-[1.7] text-[var(--color-ink-2)]">
             Instead of passing this secret on every login, the server embeds it once inside an{' '}
             <span className="measured text-xs">otpauth://totp/</span> URI rendered as a QR code.
             Once your authenticator stores that key alongside your system clock, both parties own
@@ -217,7 +269,7 @@ export function ArticlePage({ onNavigateHome }: ArticlePageProps) {
                 fill="var(--color-ok)"
                 fontFamily="var(--font-outlier)"
               >
-                Zero network calls needed
+                Zero network calls
               </text>
 
               {/* URI Anatomy Strip */}
@@ -259,14 +311,14 @@ export function ArticlePage({ onNavigateHome }: ArticlePageProps) {
         </section>
 
         {/* Section 2 */}
-        <section className="console-panel p-6 sm:p-8">
+        <section id="sec-counter" className="console-panel scroll-mt-20 p-6 sm:p-8">
           <div className="flex items-baseline justify-between gap-2">
-            <h2 className="text-xl font-medium tracking-[-0.02em] text-[var(--color-ink)]">
+            <h2 className="max-w-none text-xl font-medium tracking-[-0.02em] text-[var(--color-ink)]">
               2. Turning continuous time into discrete counter T
             </h2>
-            <span className="measured text-xs text-[var(--color-muted)]">Stage 2</span>
+            <span className="measured shrink-0 text-xs text-[var(--color-muted)]">Stage 2</span>
           </div>
-          <p className="mt-3 max-w-[65ch] text-sm leading-[1.7] text-[var(--color-ink-2)]">
+          <p className="mt-3 max-w-none text-sm leading-[1.7] text-[var(--color-ink-2)]">
             TOTP builds directly on HOTP (RFC 4226). Where HOTP requires both client and server to
             persist an incrementing event counter, RFC 6238 replaces that stored counter with an
             integer derived from current Unix time:
@@ -276,7 +328,7 @@ export function ArticlePage({ onNavigateHome }: ArticlePageProps) {
               T = floor((UnixTimeSeconds - T0) / Period)
             </div>
           </div>
-          <p className="max-w-[65ch] text-sm leading-[1.7] text-[var(--color-ink-2)]">
+          <p className="max-w-none text-sm leading-[1.7] text-[var(--color-ink-2)]">
             With standard parameters (<span className="measured text-xs">T0 = 0</span>,{' '}
             <span className="measured text-xs">Period = 30</span>), every timestamp within the same
             30-second bucket produces the identical integer{' '}
@@ -409,21 +461,21 @@ export function ArticlePage({ onNavigateHome }: ArticlePageProps) {
         </section>
 
         {/* Section 3 */}
-        <section className="console-panel p-6 sm:p-8">
+        <section id="sec-hmac" className="console-panel scroll-mt-20 p-6 sm:p-8">
           <div className="flex items-baseline justify-between gap-2">
-            <h2 className="text-xl font-medium tracking-[-0.02em] text-[var(--color-ink)]">
+            <h2 className="max-w-none text-xl font-medium tracking-[-0.02em] text-[var(--color-ink)]">
               3. Keyed HMAC, dynamic truncation, and modulo reduction
             </h2>
-            <span className="measured text-xs text-[var(--color-muted)]">Stages 3 to 5</span>
+            <span className="measured shrink-0 text-xs text-[var(--color-muted)]">Stages 3 to 5</span>
           </div>
-          <p className="mt-3 max-w-[65ch] text-sm leading-[1.7] text-[var(--color-ink-2)]">
+          <p className="mt-3 max-w-none text-sm leading-[1.7] text-[var(--color-ink-2)]">
             Next, we compute <span className="measured text-xs">HMAC-Hash(K, CounterBytes)</span>.
             Depending on configuration, HMAC produces 20 bytes (SHA-1), 32 bytes (SHA-256), or 64
             bytes (SHA-512). Even though SHA-1 is retired for collision resistance in certificates,
             HMAC-SHA-1 remains cryptographically sound in RFC 6238 because HMAC relies on
             pseudorandomness rather than collision freedom.
           </p>
-          <p className="mt-3 max-w-[65ch] text-sm leading-[1.7] text-[var(--color-ink-2)]">
+          <p className="mt-3 max-w-none text-sm leading-[1.7] text-[var(--color-ink-2)]">
             To condense an arbitrary-length digest into a short 6-digit PIN without favoring fixed
             byte positions, RFC 4226 defines <strong>dynamic truncation</strong>: inspect the low 4
             bits of the final byte (<span className="measured text-xs">lastByte &amp; 0x0F</span>)
@@ -611,14 +663,14 @@ export function ArticlePage({ onNavigateHome }: ArticlePageProps) {
         </section>
 
         {/* Section 4 */}
-        <section className="console-panel p-6 sm:p-8">
+        <section id="sec-security" className="console-panel scroll-mt-20 p-6 sm:p-8">
           <div className="flex items-baseline justify-between gap-2">
-            <h2 className="text-xl font-medium tracking-[-0.02em] text-[var(--color-ink)]">
+            <h2 className="max-w-none text-xl font-medium tracking-[-0.02em] text-[var(--color-ink)]">
               4. Clock skew tolerance and replay protection in practice
             </h2>
-            <span className="measured text-xs text-[var(--color-muted)]">Verification rules</span>
+            <span className="measured shrink-0 text-xs text-[var(--color-muted)]">Verification rules</span>
           </div>
-          <p className="mt-3 max-w-[65ch] text-sm leading-[1.7] text-[var(--color-ink-2)]">
+          <p className="mt-3 max-w-none text-sm leading-[1.7] text-[var(--color-ink-2)]">
             Real networks and hardware clocks are imperfect. A user may read a 6-digit token at
             29 seconds and press Submit at 31 seconds, or their phone clock may lag by a few
             seconds. Production verifiers usually validate a small skew window around the current
@@ -626,7 +678,7 @@ export function ArticlePage({ onNavigateHome }: ArticlePageProps) {
             <span className="measured text-xs">T</span>, and{' '}
             <span className="measured text-xs">T + 1</span>).
           </p>
-          <p className="mt-3 max-w-[65ch] text-sm leading-[1.7] text-[var(--color-ink-2)]">
+          <p className="mt-3 max-w-none text-sm leading-[1.7] text-[var(--color-ink-2)]">
             Because a 6-digit space only holds 1,000,000 codes, verifying securely requires three
             server defenses alongside the math: storing the last accepted counter to block code
             replay inside the same window, rate-limiting failed attempts per account, and encrypting
@@ -691,10 +743,10 @@ export function ArticlePage({ onNavigateHome }: ArticlePageProps) {
         {/* Bottom CTA back to live workbench */}
         <section className="console-panel flex flex-wrap items-center justify-between gap-4 p-6 sm:p-8">
           <div>
-            <h2 className="text-lg font-medium tracking-[-0.02em] text-[var(--color-ink)]">
+            <h2 className="max-w-none text-lg font-medium tracking-[-0.02em] text-[var(--color-ink)]">
               Inspect every byte live in the workbench
             </h2>
-            <p className="mt-1 text-sm text-[var(--color-muted)]">
+            <p className="mt-1 max-w-none text-sm text-[var(--color-muted)]">
               Freeze the clock, switch between SHA-1, SHA-256, and SHA-512, or scan the QR code
               with a real authenticator app.
             </p>
