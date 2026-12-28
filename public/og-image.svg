@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#f3f4f6" />
+  <rect x="48" y="48" width="1104" height="534" rx="18" fill="#fcfcfd" stroke="#d6d9df" stroke-width="2" />
+
+  <!-- Left Chronometer Dial -->
+  <g transform="translate(260 315)">
+    <circle r="154" fill="#ffffff" stroke="#d6d9df" stroke-width="2" />
+    <circle r="126" fill="none" stroke="#eceef2" stroke-width="6" />
+    <circle r="112" fill="none" stroke="#e2e5ea" stroke-width="1.5" />
+    <path
+      d="M 0 -126 A 126 126 0 1 1 -109 63"
+      fill="none"
+      stroke="#2563ab"
+      stroke-width="6"
+      stroke-linecap="round"
+    />
+    <text
+      x="0"
+      y="10"
+      text-anchor="middle"
+      font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+      font-size="44"
+      font-weight="600"
+      fill="#181b20"
+      letter-spacing="4"
+    >
+      286 389
+    </text>
+    <text
+      x="0"
+      y="46"
+      text-anchor="middle"
+      font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+      font-size="18"
+      font-weight="500"
+      fill="#2563ab"
+    >
+      18s left
+    </text>
+  </g>
+
+  <!-- Right Copy & Pipeline Diagram -->
+  <text
+    x="480"
+    y="168"
+    font-family="system-ui, -apple-system, Segoe UI, sans-serif"
+    font-size="20"
+    font-weight="500"
+    fill="#2563ab"
+  >
+    RFC 6238 Interactive Workbench
+  </text>
+  <text
+    x="480"
+    y="236"
+    font-family="system-ui, -apple-system, Segoe UI, sans-serif"
+    font-size="56"
+    font-weight="600"
+    fill="#181b20"
+    letter-spacing="-1.5"
+  >
+    TOTP Lab
+  </text>
+  <text
+    x="480"
+    y="286"
+    font-family="system-ui, -apple-system, Segoe UI, sans-serif"
+    font-size="24"
+    fill="#4b515c"
+  >
+    Inspect every byte of Time-Based One-Time Passwords live,
+  </text>
+  <text
+    x="480"
+    y="320"
+    font-family="system-ui, -apple-system, Segoe UI, sans-serif"
+    font-size="24"
+    fill="#4b515c"
+  >
+    scan otpauth:// QR codes, and verify 2FA flows locally.
+  </text>
+
+  <!-- 5-Stage Pipeline Bar -->
+  <g transform="translate(480 376)">
+    <rect width="612" height="62" rx="10" fill="#f1f3f6" stroke="#d6d9df" stroke-width="1.5" />
+    <line x1="122" y1="0" x2="122" y2="62" stroke="#d6d9df" stroke-width="1.5" />
+    <line x1="244" y1="0" x2="244" y2="62" stroke="#d6d9df" stroke-width="1.5" />
+    <line x1="366" y1="0" x2="366" y2="62" stroke="#d6d9df" stroke-width="1.5" />
+    <line x1="488" y1="0" x2="488" y2="62" stroke="#d6d9df" stroke-width="1.5" />
+    <rect x="366" y="0" width="122" height="62" fill="#fcfcfd" />
+    <rect x="366" y="59" width="122" height="3" fill="#2563ab" />
+
+    <text x="61" y="37" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="500" fill="#5e6573">1. Secret</text>
+    <text x="183" y="37" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="500" fill="#5e6573">2. Counter</text>
+    <text x="305" y="37" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="500" fill="#5e6573">3. HMAC</text>
+    <text x="427" y="37" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="600" fill="#181b20">4. Truncate</text>
+    <text x="550" y="37" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" font-weight="500" fill="#5e6573">5. Modulo</text>
+  </g>
+
+  <text
+    x="480"
+    y="494"
+    font-family="ui-monospace, SFMono-Regular, Menlo, monospace"
+    font-size="18"
+    fill="#646b78"
+  >
+    Client-side Web Crypto (SHA-1 / SHA-256 / SHA-512) | Zero backend
+  </text>
+</svg>

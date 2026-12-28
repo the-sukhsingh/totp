@@ -1,0 +1,40 @@
+# TOTP Lab: Complete Technical & Educational Reference
+
+## Overview
+
+TOTP Lab is a browser-based cryptographic workbench implementing **RFC 6238** (Time-Based One-Time Password), **RFC 4226** (HOTP: HMAC-Based One-Time Password), and **RFC 4648** (Base32 encoding). Every calculation runs deterministically on the client using the Web Crypto API (`window.crypto.subtle`) with zero server transmission.
+
+---
+
+## How TOTP Works (Step-by-Step)
+
+### 1. Shared Secret Provisioning (RFC 4648 & `otpauth://`)
+- Server and authenticator store one shared random key `K` (typically 20 bytes / 160 bits), encoded in Base32 (`A-Z`, `2-7`).
+- Shared once during 2FA enrollment via QR code using the URI format:
+  `otpauth://totp/{Issuer}:{Account}?secret={BASE32_SECRET}&issuer={Issuer}&algorithm={SHA1|SHA256|SHA512}&digits={6|8}&period={15|30|60}`
+
+### 2. Time Counter Calculation (`T`)
+- Current Unix time in seconds is divided by the step period (`X`, default `30` seconds) relative to epoch `T0` (default `0`):
+  `T = floor((floor(nowMs / 1000) - T0) / Period)`
+- `T` is packed into an 8-byte big-endian unsigned 64-bit buffer (`B0..B7`).
+
+### 3. HMAC Digest Generation
+- Compute `HMAC = HMAC-Hash(K, CounterBytes)` where `Hash` is `SHA-1` (20 bytes), `SHA-256` (32 bytes), or `SHA-512` (64 bytes).
+- Because HMAC is a keyed cryptographic hash, an attacker observing tokens cannot invert the digest to recover `K`.
+
+### 4. Dynamic Truncation (RFC 4226 Section 5.3)
+- Read the low 4 bits of the final HMAC byte: `offset = HMAC[HMAC.length - 1] & 0x0F` (`0..15`).
+- Extract 4 contiguous bytes starting at `offset`: `HMAC[offset .. offset + 3]`.
+- Clear the most significant bit of the first sliced byte with `0x7F` to yield an unsigned 31-bit integer:
+  `binaryCode = ((b0 & 0x7F) << 24) | (b1 << 16) | (b2 << 8) | b3`
+
+### 5. Modulo Reduction
+- Reduce modulo `10^digits` (`1,000,000` for 6 digits, `100,000,000` for 8 digits) and zero-pad on the left.
+
+---
+
+## Security Controls Simulated in TOTP Lab
+
+- **Clock Skew Tolerance (`±1 step` vs `Strict`)**: Real device clocks can drift by seconds. Checking `T - 1`, `T`, and `T + 1` accommodates minor drift without opening long windows.
+- **Replay Protection (`On` vs `Off`)**: Servers record the highest accepted counter `lastAcceptedCounter`. Any token matching a counter `<= lastAcceptedCounter` is rejected as a replay attack even within the same 30-second window.
+- **Rate Limiting**: Essential in production because a 6-digit token only has 1,000,000 possible values per time bucket.

@@ -1,0 +1,23 @@
+# TOTP Lab
+
+> Interactive RFC 6238 Time-Based One-Time Password (TOTP) workbench running 100% client-side with the browser Web Crypto API.
+
+TOTP Lab explains how authenticator apps (Google Authenticator, Authy, 1Password) and authentication servers derive synchronized 6- or 8-digit two-factor codes from a shared secret and current Unix time, while providing a working QR enrollment and login verification simulator.
+
+## Core Features
+
+- **Live Chronometer**: Real-time countdown dial displaying active, previous (`T - 1`), and next (`T + 1`) codes with clock freeze and `±period` drift offset controls.
+- **5-Stage RFC 6238 Pipeline Trace**: Step-by-step live inspection of Base32 key bytes, 8-byte big-endian counter `T`, HMAC digest bytes (`SHA-1`, `SHA-256`, `SHA-512`), dynamic truncation offset and 31-bit integer extraction, and modulo `10^d` code generation.
+- **2FA Enrollment & Login Verifier**: Scannable `otpauth://totp/` SVG QR code, segmented 6-digit OTP input, optional `±1` step clock-skew tolerance, replay protection (rejecting reused counter steps), and local audit log.
+- **Client-Side Privacy**: All cryptographic operations use `crypto.subtle` locally in the browser; secrets never leave the user's device.
+
+## Key Formula Summary
+
+1. **Time Counter**: `T = floor((UnixTime - T0) / Period)` (default `T0 = 0`, `Period = 30` seconds), encoded as an 8-byte unsigned big-endian integer.
+2. **HMAC Digest**: `HMAC = HMAC-Hash(K, T)` using `SHA-1` (20 bytes), `SHA-256` (32 bytes), or `SHA-512` (64 bytes).
+3. **Dynamic Truncation**: `offset = HMAC[last] & 0x0F`; slice 4 bytes `HMAC[offset..offset+3]` and mask MSB with `0x7F` to obtain a positive 31-bit integer.
+4. **One-Time Code**: `Code = binary_code mod 10^Digits`, left-padded with zeros to 6 or 8 digits.
+
+## Full Specification
+
+- Detailed reference: `/llms-full.txt`
