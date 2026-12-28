@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-28T18:05:00.000Z",
+  "title": "Design System: TOTP Caliber 6238",
+  "extensions": {
+    "colorMeta": {
+      "ground-vellum": {
+        "role": "neutral",
+        "displayName": "Ground Vellum",
+        "canonical": "#F6F5F0",
+        "tonalRamp": [
+          "#1C1B18",
+          "#35332E",
+          "#524F48",
+          "#757168",
+          "#9D998E",
+          "#C4C0B5",
+          "#E4E1D7",
+          "#F6F5F0"
+        ]
+      },
+      "cobalt-primary": {
+        "role": "primary",
+        "displayName": "Blueprint Cobalt",
+        "canonical": "#1D4ED8",
+        "tonalRamp": [
+          "#0B1D51",
+          "#112D80",
+          "#173EAD",
+          "#1D4ED8",
+          "#3B6CE7",
+          "#6E94F1",
+          "#A9C1F8",
+          "#E6EEFD"
+        ]
+      },
+      "amber-signal": {
+        "role": "secondary",
+        "displayName": "Caliber Amber",
+        "canonical": "#B45309",
+        "tonalRamp": [
+          "#3B1A03",
+          "#602B05",
+          "#883E07",
+          "#B45309",
+          "#D97706",
+          "#F59E0B",
+          "#FCD34D",
+          "#FEF3C7"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Primary sheet titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Explanations and technical prose."
+      },
+      "mono-dial": {
+        "displayName": "Mono Dial",
+        "purpose": "Live centered TOTP code inside chronometer bezel."
+      },
+      "mono-data": {
+        "displayName": "Mono Data",
+        "purpose": "Base32 secrets, hex octets, counters, and ledger rows."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Snappy tactile button press feedback (140ms)."
+      },
+      {
+        "name": "dial-arc",
+        "value": "140ms linear",
+        "purpose": "Smooth continuous chronometer sweep arc updates."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary cobalt CTA for 2FA activation and login verification.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">Activate 2FA</button>",
+      "css": ".ds-btn-primary { background: #1D4ED8; color: #FFFFFF; border: 1px solid #1D4ED8; padding: 8px 16px; font-family: 'Schibsted Grotesk', sans-serif; font-size: 12px; font-weight: 600; cursor: pointer; transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 140ms ease; } .ds-btn-primary:hover { background: #1E40AF; } .ds-btn-primary:active { transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: 2px solid #1D4ED8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Control",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Hairline-bordered utility button for Freeze, Reset, and Copy actions.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\">Freeze</button>",
+      "css": ".ds-btn-secondary { background: #FFFFFF; color: #111318; border: 1px solid #D5D2C8; padding: 6px 10px; font-family: 'Schibsted Grotesk', sans-serif; font-size: 12px; font-weight: 500; cursor: pointer; transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), border-color 140ms ease; } .ds-btn-secondary:hover { border-color: #111318; } .ds-btn-secondary:active { transform: scale(0.97); } .ds-btn-secondary:focus-visible { outline: 2px solid #1D4ED8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Stage Tab Strip",
+      "kind": "nav",
+      "refersTo": "tab-active",
+      "description": "Horizontal 5-step selector tabs for RFC 6238 pipeline inspection.",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab ds-tab-active\">4. Truncation</button><button class=\"ds-tab\">5. Modulo</button></div>",
+      "css": ".ds-tabs { display: flex; gap: 6px; } .ds-tab { border: 1px solid #D5D2C8; background: #FAF9F6; color: #52555E; padding: 6px 12px; font-size: 12px; font-weight: 600; cursor: pointer; } .ds-tab-active { border-color: #1D4ED8; background: #1D4ED8; color: #FFFFFF; }"
+    },
+    {
+      "name": "Token Input",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Monospace 6-digit verification input with wide tracking.",
+      "html": "<input class=\"ds-input\" type=\"text\" value=\"482917\" />",
+      "css": ".ds-input { border: 1px solid #111318; background: #FFFFFF; color: #111318; padding: 8px 12px; font-family: 'JetBrains Mono', monospace; font-size: 16px; letter-spacing: 0.22em; } .ds-input:focus-visible { outline: 2px solid #1D4ED8; outline-offset: 2px; }"
+    },
+    {
+      "name": "Byte Matrix Cell",
+      "kind": "custom",
+      "refersTo": "sheet-panel",
+      "description": "HMAC byte cell highlighting normal, dynamic slice (cobalt), and offset selector (amber).",
+      "html": "<div class=\"ds-matrix\"><div class=\"ds-byte\">A4</div><div class=\"ds-byte ds-byte-slice\">91</div><div class=\"ds-byte ds-byte-offset\">B6</div></div>",
+      "css": ".ds-matrix { display: flex; gap: 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px; } .ds-byte { width: 44px; padding: 6px 0; text-align: center; border: 1px solid #E6E3DA; background: #FAF9F6; color: #686C77; } .ds-byte-slice { border-color: #1D4ED8; background: #1D4ED8; color: #FFFFFF; font-weight: 600; } .ds-byte-offset { border-color: #B45309; background: #B45309; color: #FFFFFF; font-weight: 600; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Horology Specification Sheet",
+    "overview": "TOTP Caliber 6238 treats cryptographic time-keeping like a Swiss watchmaker's movement sheet: disciplined drafting proportions, crisp hairline rules, and a single shared clock mechanism driving every pane on screen. Instead of disconnected marketing cards or soft consumer shadows, hierarchy comes strictly from tabular typography, tonal sheet shifts, and calibrated cobalt and amber accents.\n\nThe interface rejects generic rounded SaaS cards, decorative eyebrow kickers, drop shadows, and glowing terminal tropes. Every surface reads as an operational instrument where the live chronometer dial, the byte-level RFC 6238 trace, and the 2FA verifier operate in lockstep.",
+    "keyCharacteristics": [
+      "Zero-radius architectural sheets bounded by 1px hairline rules",
+      "60-tick horological chronometer dial synchronized with adjacent T−1 | T | T+1 time buckets",
+      "Strict tonal separation between warm vellum drafting surfaces (light) and midnight watchbench surfaces (dark)",
+      "Blueprint cobalt reserved for active state and primary actions; caliber amber reserved for offset bytes and expiring intervals"
+    ],
+    "rules": [
+      {
+        "name": "The Signal Restraint Rule",
+        "body": "Blueprint cobalt and caliber amber never decorate static labels; they appear only on live timing states, selected RFC 6238 slice bytes, and actionable controls.",
+        "section": "colors"
+      },
+      {
+        "name": "The Adaptive Ink Rule",
+        "body": "On dark-mode amber cells (#F59E0B), text switches to obsidian ink (#111318) so hex byte values always maintain high legibility.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do use tabular-nums (JetBrains Mono) on every changing counter, countdown, hex octet, and OTP digit so layouts never jitter.",
+      "Do declare elevation once via 1px hairline borders and surface tone shifts (#F6F5F0 → #FAF9F6 → #FFFFFF).",
+      "Do keep prefers-reduced-motion respected by disabling .dial-arc and .press-btn transitions when requested."
+    ],
+    "donts": [
+      "Don't add drop shadows, rounded consumer card corners, or decorative eyebrow kickers above headings.",
+      "Don't use transition: all on interactive buttons; animate only transform, background-color, border-color, and color.",
+      "Don't apply monospace fonts to body prose; reserve JetBrains Mono strictly for keys, bytes, counters, and codes."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "69908332a5f74903805ce91645ee043d5c97e0416e9fd7ef1478be41b47f6251"
+  }
+}
