@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import React, { useId } from 'react';
+import { motion } from 'motion/react';
 import { cn } from '@/lib/utils';
 
 export interface SwitcherItem<T extends string = string> {
@@ -27,126 +27,74 @@ export default function AnimatedSwitcher<T extends string = string>({
   items,
   value,
   onChange,
+  layoutId,
   className,
   itemClassName,
   size = 'default',
   fullWidth = false,
 }: AnimatedSwitcherProps<T>) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const itemRefs = useRef<Map<string, HTMLElement>>(new Map());
-  const [pillStyle, setPillStyle] = useState<{
-    left: number;
-    top: number;
-    width: number;
-    height: number;
-  } | null>(null);
-
-  const itemsKey = items.map((item) => item.value).join('|');
+  const autoId = useId();
+  const activeLayoutId = layoutId ?? `switcher-bar-${autoId}`;
   const isNavigation = items.every((item) => Boolean(item.href));
 
-  useEffect(() => {
-    const activeEl = itemRefs.current.get(value);
-    const containerEl = containerRef.current;
-    if (!activeEl || !containerEl) {
-      setPillStyle(null);
-      return;
-    }
-
-    const updatePill = () => {
-      const containerRect = containerEl.getBoundingClientRect();
-      const activeRect = activeEl.getBoundingClientRect();
-
-      setPillStyle({
-        left: activeRect.left - containerRect.left,
-        top: activeRect.top - containerRect.top,
-        width: activeRect.width,
-        height: activeRect.height,
-      });
-    };
-
-    updatePill();
-
-    window.addEventListener('resize', updatePill);
-    return () => window.removeEventListener('resize', updatePill);
-  }, [value, itemsKey]);
-
   const sizeClasses = {
-    sm: 'px-2.5 py-1 text-[11px] gap-1',
-    default: 'px-3.5 py-1.5 text-xs gap-1.5',
-    lg: 'px-4 py-2 text-sm gap-2',
+    sm: 'px-2.5 py-1.5 text-xs gap-1',
+    default: 'px-3.5 py-2 text-xs gap-1.5',
+    lg: 'px-4 py-2.5 text-sm gap-2',
   }[size];
 
   const iconSizes = {
-    sm: 13,
+    sm: 12,
     default: 14,
     lg: 16,
   }[size];
 
   return (
     <div
-      ref={containerRef}
       className={cn(
-        'inline-flex items-center p-0.5 bg-muted/40 rounded-full border border-border/50 backdrop-blur-md relative',
-        fullWidth && 'w-full flex',
-        className
+        'inline-flex items-center divide-x divide-[var(--color-rule)] overflow-hidden rounded-[var(--radius-pill)] border border-[var(--color-rule)] bg-[var(--color-well)]',
+        fullWidth && 'flex w-full',
+        className,
       )}
       role={isNavigation ? undefined : 'tablist'}
     >
-      <AnimatePresence>
-        {pillStyle && (
-          <motion.span
-            className="absolute bg-background border border-border/80 rounded-full shadow-2xs pointer-events-none"
-            initial={{ opacity: 0 }}
-            animate={{
-              opacity: 1,
-              left: pillStyle.left,
-              top: pillStyle.top,
-              width: pillStyle.width,
-              height: pillStyle.height,
-            }}
-            exit={{ opacity: 0 }}
-            transition={{
-              type: 'spring',
-              stiffness: 450,
-              damping: 35,
-            }}
-          />
-        )}
-      </AnimatePresence>
-
       {items.map((item) => {
         const isActive = value === item.value;
         const Icon = item.icon;
 
         const sharedClassName = cn(
-          'flex items-center rounded-full font-medium transition-colors relative cursor-pointer select-none z-10',
+          'relative flex items-center font-medium transition-colors cursor-pointer select-none whitespace-nowrap',
           sizeClasses,
           fullWidth ? 'flex-1 justify-center' : 'justify-center',
           isActive
-            ? 'text-foreground font-semibold'
-            : 'text-muted-foreground hover:text-foreground',
-          item.disabled && 'opacity-50 cursor-not-allowed pointer-events-none',
-          itemClassName
+            ? 'bg-[var(--color-paper-2)] text-[var(--color-ink)]'
+            : 'text-[var(--color-muted)] hover:bg-[var(--color-paper-3)] hover:text-[var(--color-ink-2)]',
+          item.disabled && 'opacity-45 cursor-not-allowed pointer-events-none',
+          itemClassName,
         );
 
         const content = (
-          <span className="flex items-center justify-center gap-1.5 min-w-0">
-            {Icon && <Icon size={iconSizes} className="shrink-0" />}
-            <span className="truncate">{item.label}</span>
-            {item.badge}
-          </span>
+          <>
+            <span className="flex min-w-0 items-center justify-center gap-1.5">
+              {Icon && <Icon size={iconSizes} className="shrink-0" />}
+              <span className="truncate">{item.label}</span>
+              {item.badge}
+            </span>
+            {isActive && (
+              <motion.span
+                layoutId={activeLayoutId}
+                aria-hidden="true"
+                className="pointer-events-none absolute right-0 bottom-0 left-0 h-[2px] bg-[var(--color-cool)]"
+                transition={{ type: 'spring', stiffness: 520, damping: 40 }}
+              />
+            )}
+          </>
         );
-
-        const setRef = (el: HTMLElement | null) => {
-          if (el) itemRefs.current.set(item.value, el);
-          else itemRefs.current.delete(item.value);
-        };
 
         if (item.href) {
           return (
             <a
               key={item.value}
-              ref={setRef as React.Ref<HTMLAnchorElement>}
               href={item.href}
               title={item.title}
               aria-current={isActive ? 'page' : undefined}
@@ -160,7 +108,6 @@ export default function AnimatedSwitcher<T extends string = string>({
         return (
           <button
             key={item.value}
-            ref={setRef as React.Ref<HTMLButtonElement>}
             type="button"
             title={item.title}
             role="tab"

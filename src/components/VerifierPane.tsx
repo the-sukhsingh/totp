@@ -407,7 +407,6 @@ export function VerifierPane({ heroSecret }: VerifierPaneProps) {
               <span className="text-[var(--color-muted)]">Clock skew</span>
               <AnimatedSwitcher<'1' | '0'>
                 size="sm"
-                className="border-[var(--color-rule)] bg-[var(--color-well)]"
                 value={String(demo.skewTolerance) as '1' | '0'}
                 onChange={(v) =>
                   setDemo((prev) => ({ ...prev, skewTolerance: Number(v) as 0 | 1 }))
@@ -423,7 +422,6 @@ export function VerifierPane({ heroSecret }: VerifierPaneProps) {
               <span className="text-[var(--color-muted)]">Replay guard</span>
               <AnimatedSwitcher<'on' | 'off'>
                 size="sm"
-                className="border-[var(--color-rule)] bg-[var(--color-well)]"
                 value={demo.replayProtection ? 'on' : 'off'}
                 onChange={(v) =>
                   setDemo((prev) => ({ ...prev, replayProtection: v === 'on' }))

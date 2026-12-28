@@ -346,7 +346,6 @@ export function ChronometerPane({
           <span className="text-xs font-medium text-[var(--color-muted)]">Algorithm</span>
           <AnimatedSwitcher<TotpAlgorithm>
             size="sm"
-            className="border-[var(--color-rule)] bg-[var(--color-well)]"
             value={config.algorithm}
             onChange={(alg) => onUpdateConfig({ algorithm: alg })}
             items={[
@@ -361,7 +360,6 @@ export function ChronometerPane({
           <span className="text-xs font-medium text-[var(--color-muted)]">Digits</span>
           <AnimatedSwitcher<'6' | '8'>
             size="sm"
-            className="border-[var(--color-rule)] bg-[var(--color-well)]"
             value={String(config.digits) as '6' | '8'}
             onChange={(d) => onUpdateConfig({ digits: Number(d) as TotpDigits })}
             items={[
@@ -375,7 +373,6 @@ export function ChronometerPane({
           <span className="text-xs font-medium text-[var(--color-muted)]">Time step</span>
           <AnimatedSwitcher<'15' | '30' | '60'>
             size="sm"
-            className="border-[var(--color-rule)] bg-[var(--color-well)]"
             value={String(config.period) as '15' | '30' | '60'}
             onChange={(p) => onUpdateConfig({ period: Number(p) })}
             items={[
