@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { CaliberTracePane } from './components/CaliberTracePane';
 import { ChronometerPane } from './components/ChronometerPane';
+import { FaqPane } from './components/FaqPane';
 import { Header } from './components/Header';
 import { VerifierPane } from './components/VerifierPane';
 import { generateRandomSecret, isValidBase32 } from './lib/base32';
@@ -125,13 +126,22 @@ export function App() {
         <div className="flex min-w-0 flex-col gap-4">
           <CaliberTracePane config={config} trace={trace} />
           <VerifierPane heroSecret={config.secret} />
+          <FaqPane />
         </div>
       </main>
 
       <footer className="border-t border-[var(--color-rule)] py-4 text-xs text-[var(--color-muted)]">
         <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-2 px-4 sm:px-8">
           <span>RFC 6238 and RFC 4226 Web Crypto implementation</span>
-          <span>Client-side only; secrets never leave your browser</span>
+          <div className="flex items-center gap-4">
+            <span>Client-side only; secrets never leave your browser</span>
+            <a
+              href="/llms.txt"
+              className="underline decoration-[var(--color-rule-2)] underline-offset-4 transition-colors hover:text-[var(--color-ink)]"
+            >
+              llms.txt
+            </a>
+          </div>
         </div>
       </footer>
     </div>
