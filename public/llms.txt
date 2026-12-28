@@ -18,6 +18,7 @@ TOTP Lab explains how authenticator apps (Google Authenticator, Authy, 1Password
 3. **Dynamic Truncation**: `offset = HMAC[last] & 0x0F`; slice 4 bytes `HMAC[offset..offset+3]` and mask MSB with `0x7F` to obtain a positive 31-bit integer.
 4. **One-Time Code**: `Code = binary_code mod 10^Digits`, left-padded with zeros to 6 or 8 digits.
 
-## Full Specification
+## Full Specification & Article
 
-- Detailed reference: `/llms-full.txt`
+- Interactive article with diagrams: `/article`
+- Detailed markdown reference: `/llms-full.txt`
