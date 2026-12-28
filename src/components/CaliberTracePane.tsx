@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
+import { motion } from 'motion/react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { ArrowLeft01Icon, ArrowRight01Icon } from '@hugeicons/core-free-icons';
-import AnimatedSwitcher from '@/components/designs/resumely-animated-switcher';
 import { formatBase32Groups } from '../lib/base32';
 import { bytesToHex, type TotpConfig, type TotpTrace } from '../lib/totp';
 
@@ -10,54 +10,12 @@ interface CaliberTracePaneProps {
   trace: TotpTrace | null;
 }
 
-type StageId = '0' | '1' | '2' | '3' | '4';
-
-const STAGES: Array<{ value: StageId; label: React.ReactNode }> = [
-  {
-    value: '0',
-    label: (
-      <>
-        <span className="sm:hidden">1. Key</span>
-        <span className="hidden sm:inline">1. Secret</span>
-      </>
-    ),
-  },
-  {
-    value: '1',
-    label: (
-      <>
-        <span className="sm:hidden">2. Time</span>
-        <span className="hidden sm:inline">2. Counter</span>
-      </>
-    ),
-  },
-  {
-    value: '2',
-    label: (
-      <>
-        <span className="sm:hidden">3. Hash</span>
-        <span className="hidden sm:inline">3. HMAC</span>
-      </>
-    ),
-  },
-  {
-    value: '3',
-    label: (
-      <>
-        <span className="sm:hidden">4. Slice</span>
-        <span className="hidden sm:inline">4. Truncation</span>
-      </>
-    ),
-  },
-  {
-    value: '4',
-    label: (
-      <>
-        <span className="sm:hidden">5. Code</span>
-        <span className="hidden sm:inline">5. Modulo</span>
-      </>
-    ),
-  },
+const STAGES: Array<{ id: number; label: string; mobile: string }> = [
+  { id: 0, label: 'Secret', mobile: 'Key' },
+  { id: 1, label: 'Counter', mobile: 'Time' },
+  { id: 2, label: 'HMAC', mobile: 'Hash' },
+  { id: 3, label: 'Truncation', mobile: 'Slice' },
+  { id: 4, label: 'Modulo', mobile: 'Code' },
 ];
 
 function renderHighlightedUri(uri: string) {
@@ -108,17 +66,50 @@ export function CaliberTracePane({ config, trace }: CaliberTracePaneProps) {
           <span className="text-xs text-[var(--color-muted)]">RFC 6238 pipeline</span>
         </div>
 
-        {/* Installed resumely-animated-switcher */}
-        <div className="mt-4">
-          <AnimatedSwitcher<StageId>
-            fullWidth
-            size="default"
-            className="border-[var(--color-rule)] bg-[var(--color-well)]"
-            itemClassName="px-1.5 sm:px-3"
-            value={String(step) as StageId}
-            onChange={(val) => setStep(Number(val))}
-            items={STAGES}
-          />
+        {/* Flush hairline pipeline step bar with gliding bottom indicator */}
+        <div
+          role="tablist"
+          aria-label="RFC 6238 computation stages"
+          className="mt-4 grid grid-cols-5 divide-x divide-[var(--color-rule)] overflow-hidden rounded-[var(--radius-pill)] border border-[var(--color-rule)] bg-[var(--color-well)]"
+        >
+          {STAGES.map((item) => {
+            const active = step === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setStep(item.id)}
+                className={`relative flex cursor-pointer items-center justify-center gap-1 px-1 py-2.5 text-[11px] font-medium transition-colors sm:gap-1.5 sm:px-3 sm:text-xs ${
+                  active
+                    ? 'bg-[var(--color-paper-2)] text-[var(--color-ink)]'
+                    : 'text-[var(--color-muted)] hover:bg-[var(--color-paper-3)] hover:text-[var(--color-ink-2)]'
+                }`}
+              >
+                <span
+                  className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded text-[11px] font-medium ${
+                    active
+                      ? 'bg-[var(--color-cool-soft)] text-[var(--color-cool)]'
+                      : 'bg-[var(--color-paper-3)] text-[var(--color-muted)]'
+                  }`}
+                >
+                  {item.id + 1}
+                </span>
+                <span className="truncate sm:hidden">{item.mobile}</span>
+                <span className="hidden truncate sm:inline">{item.label}</span>
+
+                {active && (
+                  <motion.span
+                    layoutId="pipeline-active-indicator"
+                    aria-hidden="true"
+                    className="absolute right-0 bottom-0 left-0 h-[2px] bg-[var(--color-cool)]"
+                    transition={{ type: 'spring', stiffness: 520, damping: 40 }}
+                  />
+                )}
+              </button>
+            );
+          })}
         </div>
 
         {/* Fixed minimum height prevents layout shift and avoids any scrollbar */}
@@ -196,10 +187,7 @@ export function CaliberTracePane({ config, trace }: CaliberTracePaneProps) {
 
                   <div className="grid grid-cols-4 gap-px overflow-hidden rounded-[var(--radius-pill)] border border-[var(--color-rule)] bg-[var(--color-rule)] sm:grid-cols-8">
                     {counterHex.map((hex, idx) => (
-                      <div
-                        key={idx}
-                        className="bg-[var(--color-paper-3)] py-2 text-center"
-                      >
+                      <div key={idx} className="bg-[var(--color-paper-3)] py-2 text-center">
                         <div className="text-[11px] text-[var(--color-muted)]">B{idx}</div>
                         <div className="measured mt-0.5 text-xs font-medium text-[var(--color-ink)]">
                           {hex}
